@@ -121,6 +121,7 @@ public class DayThree {
         //ArrayList<ArrayList<Integer>> yaxiscopy=(ArrayList)yaxis.clone(); //I THOUGHT the above did this
 
         ArrayList<ArrayList<Integer>> yaxiscopy=new ArrayList<>();
+        ArrayList<ArrayList<Boolean>> wholegridcopy=new ArrayList<ArrayList<Boolean>>(wholegrid);
 
         //Crashing out
         for (int i=0; i<yaxis.size();i++){
@@ -130,39 +131,52 @@ public class DayThree {
             }
         }
 
+        boolean deletify=false;
 
 
         for (int i=0; i<yaxis.size(); i++){
             for (int x=0; x<yaxis.get(i).size(); x++){
                 //System.out.println("Looping");
-                yaxiscopy.get(i).remove(yaxiscopy.get(i).indexOf((Integer)yaxis.get(i).get(x))); //This will be done after we do this NEXT loopcycle so this will prevent dupes
+                if (yaxiscopy.get(i).indexOf((Integer)yaxis.get(i).get(x))!=-1){
+                    yaxiscopy.get(i).remove(yaxiscopy.get(i).indexOf((Integer)yaxis.get(i).get(x))); //This will be done after we do this NEXT loopcycle so this will prevent dupes
+                    wholegridcopy.get(i).set(x,false);
+                }
+                
                 for (int a=0; a<yaxiscopy.size(); a++){
                     for (int b=0; b<yaxiscopy.get(a).size(); b++){
+                        deletify=false;
                         int rise=i-a;
                         //System.out.println(a+" "+b+" "+i+" "+x);
                         //System.out.println(yaxis.get(i));
                         int run=yaxis.get(i).get(x)-yaxiscopy.get(a).get(b);
-                        if (wholegrid.get(0).size()<yaxis.get(i).get(x)+rise& yaxis.get(i).get(x)+rise>-1
-                            & yaxiscopy.get(a).get(b)+rise<wholegrid.get(0).size() & yaxiscopy.get(a).get(b)+rise>-1
-                        & i+run<wholegrid.size() &i+run>-1
-                        & a+run<wholegrid.size() &a+run>-1){
+                        if (wholegridcopy.get(0).size()<yaxis.get(i).get(x)+rise& yaxis.get(i).get(x)+rise>-1
+                            & yaxiscopy.get(a).get(b)+rise<wholegridcopy.get(0).size() & yaxiscopy.get(a).get(b)+rise>-1
+                        & i-run<wholegridcopy.size() &i-run>-1
+                        & a-run<wholegridcopy.size() &a-run>-1){
                                                     //System.out.println("First clear!");
-                            if(wholegrid.get(i+run).get(yaxis.get(i).get(x)+rise)& wholegrid.get(a+run).get(yaxis.get(a).get(b)+rise)){
+                            if(wholegridcopy.get(i-run).get(yaxis.get(i).get(x)+rise)& wholegridcopy.get(a-run).get(yaxis.get(a).get(b)+rise)){
                                 count++;
+                                System.out.println(a+" "+b+" "+i+" "+x);
+                                deletify=true;
                             }
 
                         }
-                        if (yaxis.get(i).get(x)-rise>0& yaxis.get(i).get(x)-rise<wholegrid.get(0).size()& 
-                        yaxiscopy.get(a).get(b)-rise>0 & yaxiscopy.get(a).get(b)-rise<wholegrid.get(0).size()
-                        & i-run>0&i-run<wholegrid.size()  
-                        & a-run>0 &a-run<wholegrid.size()
+                        if (yaxis.get(i).get(x)-rise>-1& yaxis.get(i).get(x)-rise<wholegridcopy.get(0).size()& 
+                        yaxiscopy.get(a).get(b)-rise>-1 & yaxiscopy.get(a).get(b)-rise<wholegridcopy.get(0).size()
+                        & i+run>-1&i+run<wholegridcopy.size()  
+                        & a+run>-1 &a+run<wholegridcopy.size()
                     ){
                         //System.out.println("First clear!");
-                            if(wholegrid.get(i-run).get(yaxis.get(i).get(x)-rise)& wholegrid.get(a-run).get(yaxis.get(a).get(b)-rise)){
+                            if(wholegridcopy.get(i+run).get(yaxis.get(i).get(x)-rise)& wholegridcopy.get(a+run).get(yaxis.get(a).get(b)-rise)){
                                 count++;
+                                System.out.println(a+" "+b+" "+i+" "+x);
+                                deletify=true;
                             }
 
                         }
+                    //if (deletify){ 
+                    //    yaxiscopy.get(a).remove(b);
+                    //}
                     }
                 }
 
