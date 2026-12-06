@@ -139,13 +139,14 @@ public class DayThree {
                 //System.out.println("Looping");
                 if (yaxiscopy.get(i).indexOf((Integer)yaxis.get(i).get(x))!=-1){
                     yaxiscopy.get(i).remove(yaxiscopy.get(i).indexOf((Integer)yaxis.get(i).get(x))); //This will be done after we do this NEXT loopcycle so this will prevent dupes
-                    wholegridcopy.get(i).set(x,false);
+                    wholegridcopy.get(i).set(yaxis.get(i).get(x),false);
+                    //System.out.println(wholegridcopy); 
                 }
                 
                 for (int a=0; a<yaxiscopy.size(); a++){
                     for (int b=0; b<yaxiscopy.get(a).size(); b++){
                         deletify=false;
-                        int rise=i-a;
+                        int rise=i-a; 
                         //System.out.println(a+" "+b+" "+i+" "+x);
                         //System.out.println(yaxis.get(i));
                         int run=yaxis.get(i).get(x)-yaxiscopy.get(a).get(b);
@@ -169,7 +170,7 @@ public class DayThree {
                         //System.out.println("First clear!");
                             if(wholegridcopy.get(i+run).get(yaxis.get(i).get(x)-rise)& wholegridcopy.get(a+run).get(yaxis.get(a).get(b)-rise)){
                                 count++;
-                                System.out.println(a+" "+b+" "+i+" "+x);
+                                //System.out.println(a+" "+b+" "+i+" "+x);
                                 deletify=true;
                             }
 
@@ -203,7 +204,16 @@ public class DayThree {
         //System.out.println("This should be 30: " +testThirty.CountRotatedSquares());
 
         DayThree testrot =new DayThree("Day3\\OneRotSquare.txt");
-        System.out.println(testrot.CountRotatedSquares());
+        DayThree testrot5 =new DayThree("Day3\\FiveRot.txt");
+        DayThree testrot6 =new DayThree("Day3\\SixRot.txt");
+        DayThree testrot196 =new DayThree("Day3\\OneNinetySixRot.txt");
+        DayThree testrot6_2= new DayThree("Day3\\SixNormalStyle.txt");
+        System.out.println("This should be 1: " +testrot.CountRotatedSquares());
+        System.out.println("This should be 5: " +testrot5.CountRotatedSquares());
+        System.out.println("This should be 6: " +testrot6.CountRotatedSquares());
+        System.out.println("This should ALSO be 6: " +testrot6_2.CountRotatedSquares());
+        System.out.println("This should be 196: " +testrot196.CountRotatedSquares());
+
 
 
         System.out.println();
