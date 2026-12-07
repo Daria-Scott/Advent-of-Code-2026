@@ -1,5 +1,8 @@
 package Day1;
 //Not sure what this means but vscode gave it to me when I made the file sooo
+// I assume you are referring to the java.io.* ? If so, then you are importing everything 
+// from the java io library, which is how you are reading in File. The same for util. the 
+// astrisk * is called the wildcard character and reprsents "everything"
 import java.io.*;
 import java.util.*;
 
