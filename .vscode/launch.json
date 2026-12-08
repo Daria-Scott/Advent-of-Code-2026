@@ -1,0 +1,51 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "DayOnePartOne",
+            "request": "launch",
+            "mainClass": "Day1.DayOnePartOne",
+            "projectName": "Advent-of-Code-2026_24a9a348"
+        },
+        {
+            "type": "java",
+            "name": "DayTwo",
+            "request": "launch",
+            "mainClass": "Day2.DayTwo",
+            "projectName": "Advent-of-Code-2026_24a9a348"
+        },
+        {
+            "type": "java",
+            "name": "DayThree",
+            "request": "launch",
+            "mainClass": "Day3.DayThree",
+            "projectName": "Advent-of-Code-2026_24a9a348"
+        },
+        {
+            "type": "java",
+            "name": "DayFour",
+            "request": "launch",
+            "mainClass": "Day4.DayFour",
+            "projectName": "Advent-of-Code-2026_24a9a348"
+        },
+        {
+            "type": "java",
+            "name": "Day5",
+            "request": "launch",
+            "mainClass": "Day5.Day5",
+            "projectName": "Advent-of-Code-2026_24a9a348",
+            "vmArgs": "-Xss16m"
+        }
+    ]
+}
