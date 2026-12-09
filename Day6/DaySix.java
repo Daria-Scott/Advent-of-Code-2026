@@ -106,7 +106,7 @@ public class DaySix {
         //THEN we go to the halfway point of both edges, calc the height of the halfway point of the other edge (We dont know if its sqare)
         //And find the point that both midpoints can get to in their allotted number of edges without doubling back. THIS SHOULD BE THE CENTER
 
-        System.out.println(possCorners);
+        System.out.println("Possible Corners: "+possCorners);
 
         HashMap<String, Integer> visitied=new HashMap<>();
         String location=possCorners.get(0);
@@ -150,245 +150,141 @@ public class DaySix {
         visitied=new HashMap<>();
         location=possCorners.get(0);
         int traveled=0;
+        ArrayList<String> nextdown=new ArrayList<>();
+        ArrayList<String> current=new ArrayList<>();
 
-        while (traveled<(traveled1/2)){
-            ArrayList<String> neighbors=lights.get(location);
-            //System.out.println(neighbors);
-            traveled++;
-            for (int i = 0; i < neighbors.size(); i++) {
-                if ((lights.get(neighbors.get(i)).size()==3)&visitied.get(neighbors.get(i))==null){
-                    visitied.put(location, 0);
-                    //System.out.println("I got something!");
-                    //System.out.println("Movin over ("+traveled+")");
-                    location=neighbors.get(i);
-                    break;
-                }
-            }
-            visitied.put(location, 0);
-        }
-        String midpoint1=location;
-
-        location=possCorners.get(0);
         traveled=0;
         //Starts at 0
-        while (traveled<(traveled2/2)){
+        while (traveled<traveled1){
             ArrayList<String> neighbors=lights.get(location);
-            //System.out.println(neighbors);
             traveled++;
             for (int i = 0; i < neighbors.size(); i++) {
-                if ((lights.get(neighbors.get(i)).size()==3)&visitied.get(neighbors.get(i))==null){
+                if (((lights.get(neighbors.get(i)).size()==2)||(lights.get(neighbors.get(i)).size()==3))&visitied.get(neighbors.get(i))==null){
                     //System.out.println("I got something!");
                     visitied.put(location, 0);
                     location=neighbors.get(i);
                     //System.out.println("Movin over ("+traveled+")");
+                    for (int a=0; a<lights.get(location).size(); a++){
+                        if (!(((lights.get(lights.get(location).get(a)).size()==2)||(lights.get(lights.get(location).get(a)).size()==3)))
+                        &nextdown.indexOf(lights.get(location).get(a))==-1){
+                            nextdown.add(lights.get(location).get(a));
+                        }
+                    }
                     break;
                 }
             }
         }
+        //System.out.println(location);
 
-        String midpoint2=location;
-        System.out.println("Out midpoints are: "+midpoint1+", "+midpoint2);
+             traveled=0;
+        //Starts at 0
+        while (traveled<traveled1){
+            ArrayList<String> neighbors=lights.get(location);
+            traveled++;
+            for (int i = 0; i < neighbors.size(); i++) {
+                if (((lights.get(neighbors.get(i)).size()==2)||(lights.get(neighbors.get(i)).size()==3))&visitied.get(neighbors.get(i))==null){
+                    //System.out.println("I got something!");
+                    visitied.put(location, 0);
+                    location=neighbors.get(i);
+                    //System.out.println("Movin over ("+traveled+")");
+                    for (int a=0; a<lights.get(location).size(); a++){
+                        if (!(((lights.get(lights.get(location).get(a)).size()==2)||(lights.get(lights.get(location).get(a)).size()==3)))
+                        &nextdown.indexOf(lights.get(location).get(a))==-1){
+                            nextdown.add(lights.get(location).get(a));
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+        //System.out.println(location);
 
-        //I am hopefully not going to overflow my stack again via bad code so we are gonna do this
+             traveled=0;
+        //Starts at 0
+        while (traveled<traveled1){
+            ArrayList<String> neighbors=lights.get(location);
+            traveled++;
+            for (int i = 0; i < neighbors.size(); i++) {
+                if (((lights.get(neighbors.get(i)).size()==2)||(lights.get(neighbors.get(i)).size()==3))&visitied.get(neighbors.get(i))==null){
+                    //System.out.println("I got something!");
+                    visitied.put(location, 0);
+                    location=neighbors.get(i);
+                    //System.out.println("Movin over ("+traveled+")");
+                    for (int a=0; a<lights.get(location).size(); a++){
+                        if (!(((lights.get(lights.get(location).get(a)).size()==2)||(lights.get(lights.get(location).get(a)).size()==3)))
+                        &nextdown.indexOf(lights.get(location).get(a))==-1){
+                            nextdown.add(lights.get(location).get(a));
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+        //System.out.println(location);
+
+             traveled=0;
+        //Starts at 0
+        while (traveled<traveled1){
+            ArrayList<String> neighbors=lights.get(location);
+            traveled++;
+            for (int i = 0; i < neighbors.size(); i++) {
+                if (((lights.get(neighbors.get(i)).size()==2)||(lights.get(neighbors.get(i)).size()==3))&visitied.get(neighbors.get(i))==null){
+                    //System.out.println("I got something!");
+                    visitied.put(location, 0);
+                    location=neighbors.get(i);
+                    //System.out.println("Movin over ("+traveled+")");
+                    for (int a=0; a<lights.get(location).size(); a++){
+                        if (!(((lights.get(lights.get(location).get(a)).size()==2)||(lights.get(lights.get(location).get(a)).size()==3)))
+                        &nextdown.indexOf(lights.get(location).get(a))==-1){
+                            nextdown.add(lights.get(location).get(a));
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+        //System.out.println(location);
+        //String midpoint2=location;
+        //System.out.println("Out midpoints are: "+midpoint1+", "+midpoint2);
+
         //Okay so Im a certified dingus
 
+        //Okay so I want to remove every corner and edge until we only have one element
+        //System.out.println("Nextdown Size"+nextdown.size());
+        //System.out.println(nextdown);
 
+        ArrayList<String> prev=new ArrayList<>(current);
+        current=nextdown;
+        nextdown=new ArrayList<>();
 
-        //sharing=new HashMap<>();
-       // wander=0;
-        //ArrayList<String> midpoint1_reached=possible_endings(midpoint1, 0, (traveled2/2), new ArrayList<String>(), new HashMap<String, Integer>());
+        while (current.size()>1){
+            for (int i = 0; i < current.size(); i++) {
+                ArrayList<String> neighbors=lights.get(current.get(i));
+                //System.out.println(neighbors);
+                for (int a=0; a<neighbors.size(); a++){
+                    //System.out.println(""+i+a);
+                    //System.out.println("-----");
+                    //System.out.println(((current.indexOf(neighbors.get(a))==-1)&((prev.indexOf(neighbors.get(a))==-1))));
+                    //System.out.println(nextdown.indexOf(neighbors.get(a))==-1);
 
+                        if (((current.indexOf(neighbors.get(a))==-1)&((prev.indexOf(neighbors.get(a))==-1)))
+                        &nextdown.indexOf(neighbors.get(a))==-1){
+                            nextdown.add(neighbors.get(a));
+                        }
+                    }
+                //System.out.println("On the to next guy!");
 
-        //sharing=new HashMap<>();
-        //wander=0;
-        //ArrayList<String> midpoint2_reached=possible_endings(midpoint2, 0, (traveled1/2), new ArrayList<String>(), new HashMap<String, Integer>());
-
-        //System.out.println(midpoint1_reached);
-        //System.out.println(midpoint2_reached);
-        //for (int i = 0; i < midpoint1_reached.size(); i++) {
-        //    if (midpoint2_reached.indexOf(midpoint1_reached.get(i))!=-1){
-        //        System.out.println("THE CHOSEN ONE IS "+midpoint1_reached.get(i));
-        //    }
-        //    
-        //}
-
-        location=midpoint1;
-        ArrayList<String> neighbors=lights.get(location);
-        String center="";
-        //int fakeZero=0;
-       
-
-        if (lights.get(neighbors.get(0)).size()==4){
-            center=neighbors.get(0);
-        }
-        else if (lights.get(neighbors.get(1)).size()==4){
-            center=neighbors.get(1);
-        }
-        else if (lights.get(neighbors.get(2)).size()==4){
-            center=neighbors.get(2);
-        }
-        ArrayList<String> neighborsSquared=new ArrayList<>();
-
-
-        for (int i=0; i<(int)traveled1/2; i++){
-            System.out.println("Im making an attempt");
-            neighbors=lights.get(center);
-
-            ArrayList<String> nonrepeats=new ArrayList<>();
-
-            
-            for (int a=0; a<neighbors.size(); a++){
-                //System.out.println(nonrepeats.add(neighbors.get(a)));
-                if (!neighbors.get(a).equals(location)){
-                    nonrepeats.add(neighbors.get(a));
-                }
-                if (neighbors.get(a).equals(location)){
-                    //System.out.println("get outta here"+neighbors.get(a));
-                }
             }
 
-            //if (neighbors.get(0).equals(location)){
-            neighborsSquared=lights.get(nonrepeats.get(0));
-            //fakeZero=1;
-            //}
-            //else{
-            //    neighborsSquared=lights.get(neighbors.get(0));
-            //    fakeZero=0;
-            //}
-
-            for (int b=0; b<neighborsSquared.size(); b++){
-                //This is throwing an error it seems because it is hitting an edge? Which SHOULD be impossible.
-                if (lights.get(neighborsSquared.get(b)).size()==4){
-                    //System.out.println("nonrepeats: "+nonrepeats);
-                    //System.out.println(neighborsSquared.get(b));
-                    //System.out.println(lights.get(neighborsSquared.get(b)));
-                    if (nonrepeats.size()==3){
-                    if ((lights.get(neighborsSquared.get(b)).indexOf(nonrepeats.get(1))!=-1&lights.get(neighborsSquared.get(b)).indexOf(nonrepeats.get(2))!=-1)){
-                        location=center;
-                        center=nonrepeats.get(0);
-                        System.out.println(center);
-                        break;
-                    }
-
-                    else if (lights.get(neighborsSquared.get(b)).indexOf(nonrepeats.get(1))!=-1){
-                        location=center;
-                        center=nonrepeats.get(1);
-                        System.out.println(center+1);
-                        break;
-                    }
-
-                    else if (lights.get(neighborsSquared.get(b)).indexOf(nonrepeats.get(2))!=-1){
-                        location=center;
-                        center=nonrepeats.get(2);
-                        System.out.println(center+2);
-                        break;
-                    }
-                    }
-                    if (nonrepeats.size()==2){
-                    if (lights.get(neighborsSquared.get(b)).indexOf(nonrepeats.get(1))!=-1){
-                        location=center;
-                        center=nonrepeats.get(1);
-                        System.out.println(center+1);
-                        break;
-                    }
-                    else {
-                        center=nonrepeats.get(0);
-                    }
-                    }
-                }
-            }
+            prev=new ArrayList<>(current);
+            current=nextdown;
+            nextdown=new ArrayList<>();
+            //System.out.println(current.size());
         }
-        System.out.println("Middle I got was:" +location+"\n\n\n\n\n");
-
-        //OTHER DIRECTION
-        location=midpoint2;
-        neighbors=lights.get(location);
-        center="";
-        //int fakeZero=0;
-       
-        if (lights.get(neighbors.get(0)).size()==4){
-            center=neighbors.get(0);
-        }
-        else if (lights.get(neighbors.get(1)).size()==4){
-            center=neighbors.get(1);
-        }
-        else if (lights.get(neighbors.get(2)).size()==4){
-            center=neighbors.get(2);
-        }
-        neighborsSquared=new ArrayList<>();
+        //System.out.println(current);
 
 
-        for (int i=0; i<(int)traveled1/2; i++){
-            System.out.println("Im making an attempt");
-            neighbors=lights.get(center);
-
-            ArrayList<String> nonrepeats=new ArrayList<>();
-
-            
-            for (int a=0; a<neighbors.size(); a++){
-                //System.out.println(nonrepeats.add(neighbors.get(a)));
-                if (!neighbors.get(a).equals(location)){
-                    nonrepeats.add(neighbors.get(a));
-                }
-                if (neighbors.get(a).equals(location)){
-                    System.out.println("get outta here"+neighbors.get(a));
-                }
-            }
-
-            //if (neighbors.get(0).equals(location)){
-            neighborsSquared=lights.get(nonrepeats.get(0));
-            //fakeZero=1;
-            //}
-            //else{
-            //    neighborsSquared=lights.get(neighbors.get(0));
-            //    fakeZero=0;
-            //}
-
-            for (int b=0; b<neighborsSquared.size(); b++){
-                //This is throwing an error it seems because it is hitting an edge? Which SHOULD be impossible.
-                if (lights.get(neighborsSquared.get(b)).size()==4){
-                    System.out.println("nonrepeats: "+nonrepeats);
-                    System.out.println(neighborsSquared.get(b));
-                    System.out.println(lights.get(neighborsSquared.get(b)));
-                    if (nonrepeats.size()==3){
-                    if ((lights.get(neighborsSquared.get(b)).indexOf(nonrepeats.get(1))!=-1&lights.get(neighborsSquared.get(b)).indexOf(nonrepeats.get(2))!=-1)){
-                        location=center;
-                        center=nonrepeats.get(0);
-                        System.out.println(center);
-                        break;
-                    }
-
-                    else if (lights.get(neighborsSquared.get(b)).indexOf(nonrepeats.get(1))!=-1){
-                        location=center;
-                        center=nonrepeats.get(1);
-                        System.out.println(center+1);
-                        break;
-                    }
-
-                    else if (lights.get(neighborsSquared.get(b)).indexOf(nonrepeats.get(2))!=-1){
-                        location=center;
-                        center=nonrepeats.get(2);
-                        System.out.println(center+2);
-                        break;
-                    }
-                    }
-                    if (nonrepeats.size()==2){
-                    if (lights.get(neighborsSquared.get(b)).indexOf(nonrepeats.get(1))!=-1){
-                        location=center;
-                        center=nonrepeats.get(1);
-                        System.out.println(center+1);
-                        break;
-                    }
-                    else {
-                        center=nonrepeats.get(0);
-                    }
-                    }
-                }
-            }
-        }
-        System.out.println("Middle I got was:" +location);        
-
-        return "Yeahhhhhhh I got nuthin";
+        return current.get(0);
     }
     
     public static void main(String[] args) {
@@ -398,6 +294,9 @@ public class DaySix {
 
         DaySix real=new DaySix("Day6\\input.txt");
         System.out.println(real.untangle());
+
+
+        //Screw this I'm not gonna do part 2 right now maybe later.
     }
 
 }
