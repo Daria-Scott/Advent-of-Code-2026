@@ -188,56 +188,98 @@ public class DaySix {
         System.out.println("Out midpoints are: "+midpoint1+", "+midpoint2);
 
         //I am hopefully not going to overflow my stack again via bad code so we are gonna do this
-        sharing=new HashMap<>();
-        wander=0;
-        ArrayList<String> midpoint1_reached=possible_endings(midpoint1, 0, (traveled2/2), new ArrayList<String>(), new HashMap<String, Integer>());
+        //Okay so Im a certified dingus
 
 
-        sharing=new HashMap<>();
-        wander=0;
-        ArrayList<String> midpoint2_reached=possible_endings(midpoint2, 0, (traveled1/2), new ArrayList<String>(), new HashMap<String, Integer>());
 
-        System.out.println(midpoint1_reached);
-        System.out.println(midpoint2_reached);
-        for (int i = 0; i < midpoint1_reached.size(); i++) {
-            if (midpoint2_reached.indexOf(midpoint1_reached.get(i))!=-1){
-                System.out.println("THE CHOSEN ONE IS "+midpoint1_reached.get(i));
-            }
-            
+        //sharing=new HashMap<>();
+       // wander=0;
+        //ArrayList<String> midpoint1_reached=possible_endings(midpoint1, 0, (traveled2/2), new ArrayList<String>(), new HashMap<String, Integer>());
+
+
+        //sharing=new HashMap<>();
+        //wander=0;
+        //ArrayList<String> midpoint2_reached=possible_endings(midpoint2, 0, (traveled1/2), new ArrayList<String>(), new HashMap<String, Integer>());
+
+        //System.out.println(midpoint1_reached);
+        //System.out.println(midpoint2_reached);
+        //for (int i = 0; i < midpoint1_reached.size(); i++) {
+        //    if (midpoint2_reached.indexOf(midpoint1_reached.get(i))!=-1){
+        //        System.out.println("THE CHOSEN ONE IS "+midpoint1_reached.get(i));
+        //    }
+        //    
+        //}
+
+        location=midpoint1;
+        ArrayList<String> neighbors=lights.get(location);
+        String center="";
+        int fakeZero=0;
+       
+
+        if (lights.get(neighbors.get(0)).size()==4){
+            center=neighbors.get(0);
         }
+        else if (lights.get(neighbors.get(1)).size()==4){
+            center=neighbors.get(1);
+        }
+        else if (lights.get(neighbors.get(2)).size()==4){
+            center=neighbors.get(2);
+        }
+        ArrayList<String> neighborsSquared=new ArrayList<>();
+
+
+        for (int i=0; i<(int)traveled1/2; i++){
+            System.out.println("Im making an attempt");
+            neighbors=lights.get(center);
+
+            if (neighbors.get(0).equals(location)){
+                neighborsSquared=lights.get(neighbors.get(1));
+                fakeZero=1;
+            }
+            else{
+                neighborsSquared=lights.get(neighbors.get(0));
+                fakeZero=0;
+            }
+
+            for (int b=0; b<neighborsSquared.size(); b++){
+                //This is throwing an error it seems because it is hitting an edge? Which SHOULD be impossible.
+            if ((lights.get(neighborsSquared.get(b)).indexOf(neighbors.get(fakeZero+1))!=-1&lights.get(neighborsSquared.get(b)).indexOf(neighbors.get(fakeZero+2))!=-1)
+            ||(lights.get(neighborsSquared.get(b)).indexOf(neighbors.get(fakeZero+1))!=-1&lights.get(neighborsSquared.get(b)).indexOf(neighbors.get(fakeZero+3))!=-1)
+            ||(lights.get(neighborsSquared.get(b)).indexOf(neighbors.get(fakeZero+2))!=-1&lights.get(neighborsSquared.get(b)).indexOf(neighbors.get(fakeZero+3))!=-1)){
+                location=center;
+                center=neighbors.get(fakeZero);
+                System.out.println(center);
+                break;
+            }
+
+            else if (lights.get(neighborsSquared.get(b)).indexOf(neighbors.get(fakeZero+1))!=-1){
+                location=center;
+                center=neighbors.get(fakeZero+1);
+                System.out.println(center+fakeZero+1);
+                break;
+            }
+
+            else if (lights.get(neighborsSquared.get(b)).indexOf(neighbors.get(fakeZero+2))!=-1){
+                location=center;
+                center=neighbors.get(fakeZero+2);
+                System.out.println(center+fakeZero+2);
+                break;
+            }
+
+            else if (lights.get(neighborsSquared.get(b)).indexOf(neighbors.get(fakeZero+1))!=-1){
+                location=center;
+                center=neighbors.get(fakeZero+3);
+                System.out.println(center+fakeZero+3);
+                break;
+            }
+        }
+
+
+
+        }
+        System.out.println(location);
 
         return "Yeahhhhhhh I got nuthin";
-    }
-    //pfft I guess Ive got to recurse again
-    public ArrayList<String> possible_endings(String location, int loop, int max_loop, ArrayList<String> reached_prev, HashMap<String, Integer> visited){
-        ArrayList<String> reached=reached_prev;
-        //sharing.put(location, 0);
-        HashMap<String, Integer> visited_local=new HashMap<>(visited);
-        visited_local.put(location, 0);
-        //System.out.println(""+loop+" Outta "+max_loop);
-        wander++;
-
-        if (loop>=max_loop){
-            if (reached.indexOf(location)==-1){
-            reached.add(location);
-            }
-        //System.out.println("I added something");}
-            //System.out.println(reached);
-            return reached;
-        }
-
-        ArrayList<String> neighbors=lights.get(location);
-            for (int i = 0; i < neighbors.size(); i++) {
-                if (visited_local.get(neighbors.get(i))==null){//&wander<=Integer.MAX_VALUE){
-                    possible_endings(neighbors.get(i), loop+1, max_loop, reached, visited_local);
-                }
-            }
-        //System.out.println("I hit this thing!");
-        return reached;
-
-
-        //Isnt Working
-
     }
     
     public static void main(String[] args) {
