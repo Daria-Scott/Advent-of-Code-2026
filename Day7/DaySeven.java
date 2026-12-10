@@ -479,6 +479,15 @@ public class DaySeven {
 
                     }
                 }
+
+                if (coords.get(identities.get(z))!=null){
+                    for (int a =z; a<identities.size(); a++){
+                        if (coords.get(identities.get(a))==null){
+                            coords.put(identities.get(a), coords.get(identities.get(z)));
+                        }
+                    }
+
+                }
                 }
                 }
                 //System.out.println("Resolved this cycle: "+(retained.size()-needs_fixed.size()));
@@ -543,6 +552,21 @@ public class DaySeven {
                     
 
                 }
+        //                 System.out.println("========Needs fixed======");
+        // for (int i=0; i<needs_fixed.size(); i++){
+        //      for (int a=0; a<instructions.get(needs_fixed.get(i)).length; a++){
+        //          System.out.print(instructions.get(needs_fixed.get(i))[a]+" ");
+        //      }
+        //      System.out.println("");
+        //  }
+
+        //  System.out.println("=============Dire=========");
+        // for (int i=0; i<dire.size(); i++){
+        //      for (int a=0; a<dire.get(i).length; a++){
+        //          System.out.print(dire.get(i)[a]+" ");
+        //      }
+        //      System.out.println("");
+        //  }
 
                 //System.out.println("Resolved this cycle: "+(retained.size()-needs_fixed.size()));
                 //System.out.println("DIRE Resolved this cycle: "+(dire_retained.size()-dire.size()));
@@ -550,6 +574,7 @@ public class DaySeven {
                 //System.out.println(retained.size());
                 //System.out.println(dire.get(0)[0]);
             }
+            
 
         }
         catch(FileNotFoundException e){
@@ -561,32 +586,18 @@ public class DaySeven {
         //System.out.println("it says x isnt null");
         //}
 
-        // for (int i=0; i<needs_fixed.size(); i++){
-        //     for (int a=0; a<instructions.get(needs_fixed.get(i)).length; a++){
-        //         System.out.print(instructions.get(needs_fixed.get(i))[a]+" ");
-        //     }
-        //     System.out.println("");
-        // }
-
-        // for (int i=0; i<dire.size(); i++){
-        //     for (int a=0; a<dire.get(i).length; a++){
-        //         System.out.print(dire.get(i)[a]+" ");
-        //     }
-        //     System.out.println("");
-        // }
-
         return coords.get("SHOVEL");
     }
 
     public static void main(String[] args) {
         DaySeven real=new DaySeven("Day7\\input.txt");
-        DaySeven test= new DaySeven("Day7\\test.txt");
+        //DaySeven test= new DaySeven("Day7\\test.txt");
 
-        int[] testresult=test.find_shovel();
+        //int[] testresult=test.find_shovel();
         int[] result=real.find_shovel();
 
 
-        System.out.println("This should be 10185,137970: "+testresult[0]+", "+ testresult[1]);
+        //System.out.println("This should be 10185,137970: "+testresult[0]+", "+ testresult[1]);
         System.out.println("Shovel Location: "+result[0]+", "+ result[1]);
     }
 

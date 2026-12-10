@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "DayEight",
+            "request": "launch",
+            "mainClass": "Day8.DayEight",
+            "projectName": "Advent-of-Code-2026_24a9a348"
+        },
+        {
+            "type": "java",
             "name": "DaySeven",
             "request": "launch",
             "mainClass": "Day7.DaySeven",
